@@ -1,0 +1,363 @@
+/* Custom Styles for Vishi Registration Form - Green, White, Yellow Theme */
+
+/* Color Variables */
+:root {
+    --primary-green: #2E8B57;      /* Sea Green */
+    --dark-green: #1E6B47;         /* Darker Green */
+    --light-green: #98FB98;        /* Pale Green */
+    --vishi-yellow: #FFD700;       /* Gold */
+    --light-yellow: #FFFACD;       /* Lemon Chiffon */
+    --pure-white: #FFFFFF;
+    --off-white: #F8F9FA;
+    --light-gray: #E9ECEF;
+    --dark-gray: #343A40;
+    --shadow-color: rgba(46, 139, 87, 0.15);
+}
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--off-white) 0%, var(--light-green) 100%);
+    min-height: 100vh;
+    padding-bottom: 20px;
+    background-attachment: fixed;
+}
+
+/* Text Colors */
+.text-green { color: var(--primary-green) !important; }
+.text-yellow { color: var(--vishi-yellow) !important; }
+.text-white { color: var(--pure-white) !important; }
+
+/* Header */
+.header-bg {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--vishi-yellow) 0%, var(--light-yellow) 50%, var(--vishi-yellow) 100%);
+    animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: calc(200px + 100%) 0; }
+}
+
+/* Logo Container */
+.logo-container {
+    background-color: var(--pure-white);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    transition: all 0.5s ease;
+    border: 3px solid var(--vishi-yellow);
+}
+
+.logo-container:hover {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 0 10px 25px var(--shadow-color);
+}
+
+.logo-img {
+    max-width: 180px;
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    transition: all 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* Form Card */
+.form-card {
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: var(--pure-white);
+    border: 2px solid var(--vishi-yellow);
+}
+
+.form-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--shadow-color);
+}
+
+.form-header {
+    background: linear-gradient(90deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1));
+    animation: slide 3s infinite linear;
+}
+
+@keyframes slide {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Fieldsets */
+fieldset {
+    padding: 25px;
+    border-radius: 15px;
+    background: var(--off-white);
+    margin-bottom: 25px;
+    border: 2px solid var(--light-green);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 0.6s forwards;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+fieldset:hover {
+    border-color: var(--primary-green);
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+fieldset::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--vishi-yellow), var(--primary-green));
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border: 2px solid var(--light-green);
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    background-color: var(--pure-white);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.25rem rgba(46, 139, 87, 0.25);
+    transform: translateY(-2px);
+}
+
+.input-focus {
+    border-color: var(--vishi-yellow) !important;
+    background-color: var(--light-yellow) !important;
+}
+
+/* Radio and Checkbox Styling */
+.form-check-input {
+    border: 2px solid var(--primary-green);
+    transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.25rem rgba(46, 139, 87, 0.25);
+}
+
+.form-check-input:focus {
+    border-color: var(--vishi-yellow);
+    box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+}
+
+.gender-options .form-check, .study-mode .form-check {
+    padding: 8px 15px;
+    border-radius: 10px;
+    background: var(--pure-white);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.gender-options .form-check:hover, .study-mode .form-check:hover {
+    border-color: var(--light-green);
+    transform: translateY(-2px);
+}
+
+/* Buttons */
+.btn-green {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    border: none;
+    color: white;
+    padding: 15px 35px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-green::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-green:hover::before {
+    left: 100%;
+}
+
+.btn-green:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+.btn-yellow-outline {
+    border: 2px solid var(--vishi-yellow);
+    color: var(--dark-green);
+    padding: 15px 30px;
+    font-weight: 600;
+    border-radius: 10px;
+    background: transparent;
+    transition: all 0.4s ease;
+}
+
+.btn-yellow-outline:hover {
+    background-color: var(--vishi-yellow);
+    color: var(--dark-green);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+}
+
+.btn-animate {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Footer */
+.footer-bg {
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--vishi-yellow);
+    animation: widthPulse 3s infinite alternate;
+}
+
+@keyframes widthPulse {
+    0% { width: 30%; left: 35%; }
+    100% { width: 40%; left: 30%; }
+}
+
+/* Confirm Section */
+.confirm-section {
+    padding: 20px;
+    background: linear-gradient(135deg, var(--light-yellow) 0%, var(--pure-white) 100%);
+    border-radius: 15px;
+    border: 2px solid var(--vishi-yellow);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+/* Success Message */
+#successMessage {
+    background: linear-gradient(135deg, var(--light-green) 0%, var(--pure-white) 100%);
+    border: 2px solid var(--primary-green);
+    border-left: 5px solid var(--vishi-yellow);
+}
+
+/* Loading Animation */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo-container {
+        margin-bottom: 20px;
+    }
+    
+    .logo-img {
+        max-width: 140px;
+    }
+    
+    .btn-green, .btn-yellow-outline {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    fieldset {
+        padding: 15px;
+    }
+    
+    .form-card {
+        margin: 0 10px;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-green);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-green);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-green);
+}
+
+/* Selection Color */
+::selection {
+    background-color: var(--vishi-yellow);
+    color: var(--dark-green);
+}
+
+/* Focus Visible */
+:focus-visible {
+    outline: 2px solid var(--vishi-yellow);
+    outline-offset: 2px;
+}
